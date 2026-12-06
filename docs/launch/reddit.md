@@ -20,7 +20,7 @@ Repo (MIT): https://github.com/aspire488/agent-engineering-toolkit
 **Title:** Open-source skills for AI coding agents covering CI/CD, docs, security and testing
 
 **Body:**
-Author here. If you use AI coding agents, you may have noticed they skip the boring parts: pinned CI actions, non-root containers, docs that actually run. I wrote a set of skills that encode those practices and install into Claude Code, Codex, Gemini CLI, OpenCode, Copilot or Cursor.
+Author here. If you use AI coding agents, you may have noticed they skip the boring parts: pinned CI actions, non-root containers, docs that actually run. I wrote a set of skills that encode those practices and install into Claude Code, Codex, Gemini CLI, OpenCode or Copilot (Cursor needs a manual copy for now).
 
 It is free and MIT licensed. Not a framework, just Markdown skills and a tiny installer. Interested in what practices you would add or disagree with.
 

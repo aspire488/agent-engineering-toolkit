@@ -98,3 +98,13 @@ test('search is parameterised and escapes LIKE wildcards', async () => {
   // table still exists after injection attempt
   assert.equal((await call('GET', '/api/items')).status, 200);
 });
+
+test('state-changing requests refuse cross-site and non-JSON bodies', async () => {
+  const form = await fetch(base + '/api/items', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{"name":"x","sku":"FORM-1","quantity":1}' });
+  assert.equal(form.status, 415);
+  const cross = await fetch(base + '/api/items', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://evil.example' }, body: JSON.stringify({ name: 'x', sku: 'X-1', quantity: 1 }) });
+  assert.equal(cross.status, 403);
+  const created = await call('POST', '/api/items', { name: 'Same origin', sku: 'SAME-1', quantity: 1 });
+  assert.equal(created.status, 201);
+  assert.equal((await fetch(base + `/api/items/${created.body.id}`, { method: 'DELETE', headers: { 'sec-fetch-site': 'cross-site' } })).status, 403);
+});

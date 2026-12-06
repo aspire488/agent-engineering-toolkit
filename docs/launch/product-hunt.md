@@ -5,7 +5,7 @@
 **Tagline (60 chars max):** Portable skills for AI coding agents
 
 **Description:**
-Open-source, modular skills for Claude Code, Codex, Gemini CLI, OpenCode, Copilot and Cursor. 16 skills across design, build, quality, ship and orchestration, installed with a zero-dependency CLI (`aet`). Includes model-tier routing guidance and runnable starter templates. MIT licensed.
+Open-source, modular skills for Claude Code, Codex, Gemini CLI, OpenCode and Copilot (Cursor: manual setup). 16 skills across design, build, quality, ship and orchestration, installed with a zero-dependency CLI (`aet`). Includes model-tier routing guidance and runnable starter templates. MIT licensed.
 
 **Topics:** Developer Tools, Open Source, Artificial Intelligence
 

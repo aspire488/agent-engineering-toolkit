@@ -41,6 +41,8 @@ function parseItem(body, partial) {
 }
 
 async function readJson(req) {
+  // A JSON-only body blocks cross-site form posts (forms cannot send application/json without CORS preflight).
+  if (!/^application\/json(;|$)/i.test(req.headers['content-type'] ?? '')) throw new HttpError(415, 'Content-Type must be application/json');
   let size = 0;
   const chunks = [];
   for await (const c of req) {
@@ -84,6 +86,10 @@ export function createServer(dbPath) {
     const m = url.pathname.match(/^\/api\/items(?:\/([^/]+))?$/);
     if (!m) throw new HttpError(404, 'Not found');
     const [, rawId] = m;
+    if (!['GET', 'HEAD'].includes(req.method)) {
+      const origin = req.headers.origin;
+      if (req.headers['sec-fetch-site'] === 'cross-site' || (origin && new URL(origin).host !== req.headers.host)) throw new HttpError(403, 'Cross-origin request refused');
+    }
     if (!rawId) {
       if (req.method === 'GET') {
         const term = (url.searchParams.get('q') ?? '').trim();

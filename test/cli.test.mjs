@@ -148,3 +148,17 @@ test('validate script passes on the repository', () => {
   const out = execFileSync(process.execPath, [fileURLToPath(new URL('../scripts/validate.mjs', import.meta.url))], { encoding: 'utf8' });
   assert.match(out, /0 error\(s\)/);
 });
+
+test('uninstall and doctor ignore manifest entries that point outside install paths', () => {
+  const dir = tmp();
+  const victim = join(dir, 'precious');
+  mkdirSync(victim);
+  writeFileSync(join(victim, 'data.txt'), 'keep me');
+  mkdirSync(join(dir, '.aet'));
+  writeFileSync(join(dir, '.aet/manifest.json'), JSON.stringify({ version: '1.0.0', entries: { 'claude:skill:testing-qa': { dest: victim, hash: 'x' } } }));
+  const r = aet(['uninstall', '--all', '--force', '--yes', '--dir', dir]);
+  assert.match(r.stdout, /not where aet installs it/);
+  assert.ok(existsSync(join(victim, 'data.txt')), 'file outside install paths was not deleted');
+  assert.match(aet(['doctor', '--dir', dir]).stdout, /outside the expected install path/);
+  rmSync(dir, { recursive: true, force: true });
+});

@@ -184,3 +184,12 @@ test('serves the UI with security headers', async () => {
   assert.match(res.headers.get('content-security-policy'), /default-src 'self'/);
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
 });
+
+test('concurrent login attempts cannot exceed the rate limit', async () => {
+  await signup('race@example.com');
+  const c = new Client();
+  const results = await Promise.all(Array.from({ length: 12 }, () => c.req('POST', '/api/login', { email: 'race@example.com', password: 'wrong-wrong' })));
+  const counts = results.reduce((m, r) => ({ ...m, [r.status]: (m[r.status] ?? 0) + 1 }), {});
+  assert.equal(counts[401], 5, `only the allowed attempts reach password checking: ${JSON.stringify(counts)}`);
+  assert.equal(counts[429], 7);
+});

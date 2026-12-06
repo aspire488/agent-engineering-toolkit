@@ -24,7 +24,7 @@ Agent Engineering Toolkit applies this to engineering work: 16 skills across des
 
 ## Installing
 
-`aet` is a zero-dependency CLI that copies skills to the location each host expects (Claude Code, Codex, Gemini CLI, OpenCode, Copilot, Cursor).
+`aet` is a zero-dependency CLI that copies skills to the location each host expects (Claude Code, Codex, Gemini CLI, OpenCode, Copilot; Cursor is manual setup for now).
 
 ```bash
 npx github:aspire488/agent-engineering-toolkit list

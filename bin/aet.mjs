@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { execFileSync } from 'node:child_process';
 import { PLATFORMS, CAPABILITIES, CAPABILITY_COLUMNS, AUTO_PLATFORMS } from '../lib/adapters.mjs';
-import { VERSION, loadSkills, loadAgents, plan, apply, uninstall, updatePlan, readManifest, hashPath } from '../lib/toolkit.mjs';
+import { VERSION, loadSkills, loadAgents, plan, apply, uninstall, updatePlan, readManifest, hashPath, expectedDest } from '../lib/toolkit.mjs';
 import { parseFrontmatter } from '../lib/frontmatter.mjs';
 
 const HELP = `agent-engineering-toolkit (aet) v${VERSION}
@@ -105,6 +105,7 @@ function doctor({ scope, dir }) {
   const seen = {};
   for (const [key, e] of entries) {
     const [, kind, name] = key.split(':');
+    if (resolve(e.dest) !== expectedDest(key, scope, resolve(dir))) { bad(`${key}: manifest points outside the expected install path (${e.dest}); ignoring it`); continue; }
     if (!existsSync(e.dest)) { bad(`${key}: missing ${e.dest}`); continue; }
     if (hashPath(e.dest) !== e.hash) warn(`${key}: modified locally (${e.dest})`);
     if (kind === 'skill') {

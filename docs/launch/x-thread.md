@@ -4,7 +4,7 @@
 
 2/ 16 skills across design, build, quality, ship and orchestration. Each is a short SKILL.md plus reference files that load only when needed, so they do not flood the context window.
 
-3/ It installs into Claude Code (primary), Codex, Gemini CLI, OpenCode, Copilot and Cursor using `aet`, a small CLI with zero dependencies.
+3/ It installs into Claude Code (primary), Codex, Gemini CLI, OpenCode and Copilot using `aet`, a small CLI with zero dependencies.
 
 4/ Safety defaults are written into the skills: the deploy skill never deploys or spends without your approval; the marketing skill forbids fake social proof and auto-posting.
 

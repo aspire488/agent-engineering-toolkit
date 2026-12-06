@@ -6,7 +6,7 @@ So I built Agent Engineering Toolkit, an open-source library of modular skills f
 
 What it is:
 - 16 skills covering design, build, quality, ship and orchestration
-- One canonical skills folder that works with Claude Code (my main target), Codex, Gemini CLI, OpenCode, Copilot and Cursor
+- One canonical skills folder that works with Claude Code (my main target), Codex, Gemini CLI, OpenCode and Copilot (Cursor: manual setup for now)
 - A zero-dependency installer, `aet`
 - Guidance for routing tasks to fast, balanced or reasoning-tier models
 - Runnable starter templates

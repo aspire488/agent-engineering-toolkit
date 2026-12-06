@@ -135,10 +135,12 @@ export function createServer(dbPath, opts = {}) {
       const key = `${req.socket.remoteAddress}|${email}`;
       const wait = limiter.retryAfter(key);
       if (wait) throw new HttpError(429, 'Too many login attempts. Try again later.', undefined, { 'Retry-After': String(wait) });
+      // Count the attempt before any await, so concurrent requests cannot all pass the check above.
+      limiter.fail(key);
       const user = q.userByEmail.get(email);
       dummyHash ??= await hashPassword('dummy-password');
       const ok = await verifyPassword(password, user?.password_hash ?? dummyHash);
-      if (!user || !ok) { limiter.fail(key); throw new HttpError(401, 'Invalid email or password'); }
+      if (!user || !ok) throw new HttpError(401, 'Invalid email or password');
       limiter.clear(key);
       startSession(user.id, res);
       return send(res, 200, { user: { id: user.id, email: user.email } });
