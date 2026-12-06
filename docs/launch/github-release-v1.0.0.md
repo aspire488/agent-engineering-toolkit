@@ -10,7 +10,7 @@ An open, modular, cross-platform toolkit of Agent Skills that helps AI coding ag
 
 ## Highlights
 
-- **Portable**: one `skills/` directory works with Claude Code (primary target), Codex, Gemini CLI, OpenCode, GitHub Copilot and Cursor.
+- **Portable**: one `skills/` directory works with Claude Code (primary target), Codex, Gemini CLI, OpenCode and GitHub Copilot. Cursor is manual setup until its docs can be verified.
 - **Installer CLI `aet`**: zero dependencies; installs skills into the location each host expects.
 - **Model-tier routing**: guidance for sending work to fast, balanced or reasoning-tier models, with no hardcoded model IDs.
 - **Runnable starter templates** you can copy and run.
