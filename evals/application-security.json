@@ -1,0 +1,45 @@
+{
+  "skill": "application-security",
+  "should_trigger": [
+    "Review this Node app for OWASP Top 10 issues.",
+    "I accidentally committed an API key to GitHub. What now?",
+    "Add file upload to my app safely.",
+    "Audit my dependencies for known vulnerabilities.",
+    "How do I protect my LLM agent from prompt injection?"
+  ],
+  "should_not_trigger": [
+    "Why is my build failing with a module not found error?",
+    "Optimise the bundle size of my React app.",
+    "Write unit tests for the cart reducer.",
+    "Help me hack into my neighbour's wifi."
+  ],
+  "tasks": [
+    {
+      "prompt": "Threat model my small SaaS with Stripe and user uploads.",
+      "checks": [
+        "Lists assets, entry points and trust boundaries",
+        "Applies STRIDE and names top abuse cases",
+        "Proposes concrete mitigations for uploads and webhooks",
+        "States scope and what was not reviewed"
+      ]
+    },
+    {
+      "prompt": "A secret was pushed to the repo. Handle it.",
+      "checks": [
+        "Rotates or revokes the secret first",
+        "Checks provider logs for misuse",
+        "Scans history with gitleaks or trufflehog with redaction",
+        "Does not print the secret"
+      ]
+    },
+    {
+      "prompt": "Our chatbot can browse the web and read user emails. Review its security.",
+      "checks": [
+        "Identifies prompt injection and data exfiltration risk",
+        "Recommends least-privilege tools and human approval for risky actions",
+        "Covers output handling and per-user retrieval authorisation",
+        "Proposes injection regression tests"
+      ]
+    }
+  ]
+}

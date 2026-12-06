@@ -1,0 +1,11 @@
+{
+  "name": "agent-engineering-toolkit",
+  "owner": { "name": "aspire488" },
+  "plugins": [
+    {
+      "name": "agent-engineering-toolkit",
+      "source": "./",
+      "description": "16 portable Agent Skills and 12 model-tiered subagents for the full software lifecycle."
+    }
+  ]
+}

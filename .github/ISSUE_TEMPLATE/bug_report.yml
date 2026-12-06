@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in the installer, a skill, an agent or a template is wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste tokens or secrets. Security issues go through the Security tab, not here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Installer (aet), Skill content, Agent, Template, Docs, Other]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact command, for example `npx github:aspire488/agent-engineering-toolkit install --all --dry-run`.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Toolkit version or tag
+      placeholder: v1.0.0
+  - type: input
+    id: node
+    attributes:
+      label: Node version and OS
+      placeholder: Node 20.11, Windows 11
+  - type: input
+    id: agent
+    attributes:
+      label: Coding agent and version
+      placeholder: Claude Code, Codex, Gemini CLI, OpenCode, Copilot
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `aet doctor` (optional)
+      render: shell

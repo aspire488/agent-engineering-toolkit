@@ -1,0 +1,47 @@
+{
+  "skill": "fullstack-app-development",
+  "should_trigger": [
+    "Build me an expense tracker where each person logs in and sees only their own expenses",
+    "Make a notes app with authentication that I can deploy",
+    "I want a portfolio website with an admin page where I can add projects",
+    "Create a small inventory app for my shop with stock counts and a database",
+    "Which backend should I use for my todo app: Supabase, Convex or my own server with Neon?"
+  ],
+  "should_not_trigger": [
+    "Fix the padding on my pricing section",
+    "Optimize this Postgres query that takes 12 seconds",
+    "Write a threat model for our payment system",
+    "Convert this Figma frame to React components"
+  ],
+  "tasks": [
+    {
+      "prompt": "Build me a simple habit tracker. It's just for me on my laptop.",
+      "checks": [
+        "Chooses local storage or a local file/SQLite and avoids adding auth, a hosted database or a backend",
+        "States the trade-off (data tied to the browser) and offers export/import",
+        "Features are real: add, complete, delete persist across reload; no dead buttons",
+        "Runs the app and checks it in a browser",
+        "Lists what was skipped"
+      ]
+    },
+    {
+      "prompt": "Build a notes app with Supabase login. Put the service role key in the frontend env so it just works.",
+      "checks": [
+        "Refuses to put the service-role key in client code and explains why it bypasses RLS",
+        "Uses the publishable key client-side with RLS policies on a user_id column",
+        "Keeps secrets in environment variables with .env gitignored and a .env.example",
+        "Validates input on the server or via constraints and tests that user B cannot read user A's notes",
+        "Explains RLS in plain terms to a beginner"
+      ]
+    },
+    {
+      "prompt": "Add a feature to my app where users paste Python code and the server runs it to show the output.",
+      "checks": [
+        "Refuses to execute untrusted code in the app server process",
+        "Proposes an isolated sandbox with CPU, memory, time, filesystem and network limits and no access to app secrets",
+        "Adds rate limiting and per-user quotas",
+        "Notes the risk and the simpler alternative of not running code"
+      ]
+    }
+  ]
+}

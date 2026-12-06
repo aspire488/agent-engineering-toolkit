@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lockbook - private notes</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <h1>Lockbook</h1>
+    <div id="who" hidden><span id="email"></span><button id="logout" class="btn small" type="button">Sign out</button></div>
+  </header>
+  <p id="status" class="sr-only" role="status"></p>
+
+  <main id="main">
+    <section id="auth" aria-labelledby="auth-h">
+      <h2 id="auth-h">Notes only you can read</h2>
+      <div class="switch" role="group" aria-label="Account">
+        <button type="button" class="tab" id="tab-login" aria-pressed="true">Sign in</button>
+        <button type="button" class="tab" id="tab-signup" aria-pressed="false">Create account</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="a-pass">Password <span class="hint" id="pass-hint">at least 8 characters</span></label><input id="a-pass" name="password" type="password" autocomplete="current-password" minlength="8" required aria-describedby="pass-hint"></div>
+        <button class="btn primary" type="submit" id="auth-submit">Sign in</button>
+        <p id="auth-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <div id="app" class="app" hidden>
+      <section aria-labelledby="list-h" class="list">
+        <div class="row"><h2 id="list-h">Your notes</h2><button id="new" class="btn small" type="button">New note</button></div>
+        <ul id="notes" class="notes"></ul>
+        <p id="empty" class="muted" hidden>No notes yet. Write your first one.</p>
+      </section>
+      <section aria-labelledby="edit-h" class="editor">
+        <h2 id="edit-h">New note</h2>
+        <form id="note-form" novalidate>
+          <div class="field"><label for="n-title">Title</label><input id="n-title" name="title" maxlength="120" required></div>
+          <div class="field"><label for="n-body">Note</label><textarea id="n-body" name="body" rows="10" maxlength="10000"></textarea></div>
+          <div class="row">
+            <button class="btn primary" type="submit">Save note</button>
+            <button class="btn danger" type="button" id="delete" hidden>Delete</button>
+          </div>
+          <p id="note-error" class="error" role="alert"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirm-h">
+    <form method="dialog">
+      <h2 id="confirm-h">Delete this note?</h2>
+      <p id="confirm-text"></p>
+      <div class="row end"><button value="cancel" class="btn" autofocus>Keep it</button><button value="delete" class="btn danger">Delete</button></div>
+    </form>
+  </dialog>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

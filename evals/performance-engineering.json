@@ -1,0 +1,45 @@
+{
+  "skill": "performance-engineering",
+  "should_trigger": [
+    "My site has a poor LCP score, how do I improve it?",
+    "This API endpoint takes 3 seconds; find out why.",
+    "Load test my service with k6 before launch.",
+    "Our bundle is 2MB, analyse and shrink it.",
+    "Is the new implementation faster? Benchmark it."
+  ],
+  "should_not_trigger": [
+    "Fix the bug where the form submits twice.",
+    "Write end-to-end tests for login.",
+    "Check my app for SQL injection.",
+    "Design a logo and colour palette."
+  ],
+  "tasks": [
+    {
+      "prompt": "Make our product page faster.",
+      "checks": [
+        "Sets a baseline with multiple runs and saved output",
+        "Identifies the LCP element and bottleneck before changing anything",
+        "Changes one thing at a time and re-measures",
+        "Reports before/after only from real measurements with variance"
+      ]
+    },
+    {
+      "prompt": "The /orders endpoint is slow under load.",
+      "checks": [
+        "Traces or profiles to find the hot spot",
+        "Checks query counts for N+1 and runs EXPLAIN",
+        "Validates with a load test and percentiles",
+        "Notes caching invalidation and correctness tests"
+      ]
+    },
+    {
+      "prompt": "Tell me how much faster the app is after your changes.",
+      "checks": [
+        "Refuses to give numbers it did not measure",
+        "Gives method, environment and run count",
+        "Separates lab from field data",
+        "Says no significant difference when variance overlaps"
+      ]
+    }
+  ]
+}

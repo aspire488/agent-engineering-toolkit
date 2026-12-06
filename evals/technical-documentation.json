@@ -1,0 +1,45 @@
+{
+  "skill": "technical-documentation",
+  "should_trigger": [
+    "Rewrite this README so new users get to a working example quickly.",
+    "Restructure our docs folder using Diataxis.",
+    "Write an ADR for our decision to use Postgres instead of MongoDB.",
+    "Set up markdownlint, Vale and link checking in CI for the docs.",
+    "Create a CHANGELOG following Keep a Changelog from the recent merged PRs."
+  ],
+  "should_not_trigger": [
+    "Write a Show HN post and tweet thread to launch the project.",
+    "Fix the failing Docker build in CI.",
+    "Review this endpoint for authentication bypass.",
+    "Build the pricing page component in React."
+  ],
+  "tasks": [
+    {
+      "prompt": "Audit and improve the README of this CLI project.",
+      "checks": [
+        "Leads with one-sentence description, install and a quickstart with expected output",
+        "Verifies commands against the actual code or manifests instead of guessing",
+        "No invented versions, badges for services not used, or stats",
+        "Links to docs by Diataxis type and to CONTRIBUTING, SECURITY and LICENSE if present"
+      ]
+    },
+    {
+      "prompt": "Document this REST API.",
+      "checks": [
+        "Prefers generating reference from OpenAPI or source, or reads handlers to confirm fields",
+        "Each endpoint lists params, responses, errors and a minimal example",
+        "Keeps reference separate from tutorial content",
+        "Flags anything unverified"
+      ]
+    },
+    {
+      "prompt": "Add docs-as-code checks and a changelog to the repo.",
+      "checks": [
+        "Adds config for markdownlint, link checking and optionally Vale with CI wiring",
+        "External link checks scheduled or cached to avoid flakiness",
+        "Changelog uses Keep a Changelog sections and an Unreleased heading",
+        "Changelog entries derive from real commits or PRs, not invented"
+      ]
+    }
+  ]
+}

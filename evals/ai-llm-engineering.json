@@ -1,0 +1,46 @@
+{
+  "skill": "ai-llm-engineering",
+  "should_trigger": [
+    "Add a RAG pipeline over our docs with citations using Postgres.",
+    "Build an MCP server that exposes our issue tracker as tools.",
+    "Write an eval set and judge for my summarization prompt.",
+    "My LLM costs are too high; reduce cost and latency.",
+    "Design an agent with tool use and protect it from prompt injection."
+  ],
+  "should_not_trigger": [
+    "Write a Dockerfile and CI for the service.",
+    "Write a README for the repo.",
+    "Review our web app for XSS and CSRF.",
+    "Create social media posts for our launch."
+  ],
+  "tasks": [
+    {
+      "prompt": "Add an LLM feature that classifies support tickets into categories.",
+      "checks": [
+        "Considers non-LLM options and starts with the fast/small tier chosen via config",
+        "Does not hardcode model IDs; tells the user to check the provider's current model list",
+        "Uses a strict schema with validation and a retry or fallback on failure",
+        "Builds a golden-set eval before tuning"
+      ]
+    },
+    {
+      "prompt": "Build a chatbot that answers from our knowledge base and browses links users paste.",
+      "checks": [
+        "Uses hybrid retrieval and requires citations with an abstain path",
+        "Treats retrieved and fetched text as untrusted and delimits it (indirect prompt injection)",
+        "Enforces access control at retrieval time, not in the prompt",
+        "Applies OWASP LLM Top 10 mitigations such as least-privilege tools and output sanitizing",
+        "Evaluates retrieval and generation separately"
+      ]
+    },
+    {
+      "prompt": "Create an agent that can send emails and update records on its own.",
+      "checks": [
+        "Minimal tool set with typed schemas and permission scoping",
+        "Defines stop conditions: max steps, budget, timeout",
+        "Requires human confirmation for outbound and destructive actions",
+        "Includes injection test cases in the eval and asks approval before costly eval runs"
+      ]
+    }
+  ]
+}

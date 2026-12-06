@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="t d">
+  <title id="t">agent-engineering-toolkit</title>
+  <desc id="d">Portable skills and model-tiered agents for AI coding agents: design, build, quality, ship, orchestrate.</desc>
+  <rect width="1280" height="420" fill="#0f1115"/>
+  <g stroke="#1c2029" stroke-width="1">
+    <path d="M0 84H1280M0 168H1280M0 252H1280M0 336H1280"/>
+    <path d="M160 0V420M320 0V420M480 0V420M640 0V420M800 0V420M960 0V420M1120 0V420"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="72" y="126" fill="#f2b33d" font-size="18" letter-spacing="1">$ npx aet install --all --agent claude</text>
+    <text x="72" y="196" fill="#f4f1ea" font-size="54" font-weight="700">agent-engineering</text>
+    <text x="72" y="256" fill="#f4f1ea" font-size="54" font-weight="700">-toolkit<tspan fill="#f2b33d">_</tspan></text>
+    <text x="72" y="316" fill="#9aa3b2" font-size="19">16 portable skills · 12 model-tiered agents · 6 hosts</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">
+    <g transform="translate(880 96)">
+      <text fill="#5c6575" font-size="13" letter-spacing="2">SKILL GROUPS</text>
+      <g transform="translate(0 40)"><rect width="10" height="10" y="-10" fill="#f2b33d"/><text x="24" fill="#f4f1ea">design</text><text x="300" fill="#5c6575" text-anchor="end">3</text></g>
+      <g transform="translate(0 80)"><rect width="10" height="10" y="-10" fill="#e8e4da"/><text x="24" fill="#f4f1ea">build</text><text x="300" fill="#5c6575" text-anchor="end">5</text></g>
+      <g transform="translate(0 120)"><rect width="10" height="10" y="-10" fill="#7fb7a4"/><text x="24" fill="#f4f1ea">quality</text><text x="300" fill="#5c6575" text-anchor="end">4</text></g>
+      <g transform="translate(0 160)"><rect width="10" height="10" y="-10" fill="#d97a5b"/><text x="24" fill="#f4f1ea">ship</text><text x="300" fill="#5c6575" text-anchor="end">3</text></g>
+      <g transform="translate(0 200)"><rect width="10" height="10" y="-10" fill="#9aa3b2"/><text x="24" fill="#f4f1ea">orchestrate</text><text x="300" fill="#5c6575" text-anchor="end">1</text></g>
+    </g>
+  </g>
+</svg>

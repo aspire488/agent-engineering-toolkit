@@ -1,0 +1,20 @@
+{
+  "name": "agent-engineering-toolkit",
+  "version": "1.0.0",
+  "description": "An open, modular, cross-platform engineering toolkit that makes AI coding agents better at researching, designing, building, debugging, testing, securing, deploying, documenting and marketing software.",
+  "type": "module",
+  "bin": { "aet": "bin/aet.mjs", "agent-engineering-toolkit": "bin/aet.mjs" },
+  "files": ["bin", "lib", "skills", "agents", "LICENSE", "README.md"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "validate": "node scripts/validate.mjs",
+    "sync": "node scripts/sync-shared.mjs",
+    "secrets": "node scripts/secret-scan.mjs",
+    "links": "node scripts/check-links.mjs",
+    "resources": "node scripts/build-resources.mjs"
+  },
+  "engines": { "node": ">=18.3" },
+  "keywords": ["agent-skills", "claude-code", "codex", "gemini-cli", "opencode", "copilot", "skills", "subagents"],
+  "repository": { "type": "git", "url": "git+https://github.com/aspire488/agent-engineering-toolkit.git" },
+  "license": "MIT"
+}

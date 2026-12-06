@@ -1,0 +1,79 @@
+{
+  "$description": "Example only. Replace every value with decisions made for your project and verify contrast in both themes.",
+  "primitive": {
+    "color": {
+      "neutral": {
+        "50": { "$value": "#f7f7f5", "$type": "color" },
+        "100": { "$value": "#ecece8", "$type": "color" },
+        "300": { "$value": "#c9c9c2", "$type": "color" },
+        "500": { "$value": "#7a7a72", "$type": "color" },
+        "700": { "$value": "#3d3d38", "$type": "color" },
+        "900": { "$value": "#1a1a17", "$type": "color" }
+      },
+      "accent": {
+        "500": { "$value": "#1f6f5c", "$type": "color" },
+        "600": { "$value": "#185a4a", "$type": "color" },
+        "100": { "$value": "#d8ece6", "$type": "color" }
+      },
+      "danger": {
+        "500": { "$value": "#b3261e", "$type": "color" },
+        "100": { "$value": "#f6dcd9", "$type": "color" }
+      }
+    },
+    "space": {
+      "1": { "$value": "4px", "$type": "dimension" },
+      "2": { "$value": "8px", "$type": "dimension" },
+      "3": { "$value": "12px", "$type": "dimension" },
+      "4": { "$value": "16px", "$type": "dimension" },
+      "6": { "$value": "24px", "$type": "dimension" },
+      "8": { "$value": "32px", "$type": "dimension" }
+    },
+    "radius": {
+      "control": { "$value": "6px", "$type": "dimension" },
+      "container": { "$value": "10px", "$type": "dimension" }
+    },
+    "font": {
+      "size": {
+        "sm": { "$value": "0.875rem", "$type": "dimension" },
+        "base": { "$value": "1rem", "$type": "dimension" },
+        "lg": { "$value": "1.25rem", "$type": "dimension" },
+        "xl": { "$value": "1.563rem", "$type": "dimension" }
+      }
+    },
+    "duration": {
+      "fast": { "$value": "160ms", "$type": "duration" },
+      "base": { "$value": "240ms", "$type": "duration" }
+    }
+  },
+  "semantic": {
+    "light": {
+      "surface.base": { "$value": "{primitive.color.neutral.50}" },
+      "surface.raised": { "$value": "#ffffff" },
+      "text.default": { "$value": "{primitive.color.neutral.900}" },
+      "text.muted": { "$value": "{primitive.color.neutral.700}" },
+      "border.subtle": { "$value": "{primitive.color.neutral.100}" },
+      "accent.default": { "$value": "{primitive.color.accent.500}" },
+      "accent.hover": { "$value": "{primitive.color.accent.600}" },
+      "accent.on": { "$value": "#ffffff" },
+      "status.danger": { "$value": "{primitive.color.danger.500}" },
+      "focus.ring": { "$value": "{primitive.color.accent.500}" }
+    },
+    "dark": {
+      "surface.base": { "$value": "{primitive.color.neutral.900}" },
+      "surface.raised": { "$value": "#242420" },
+      "text.default": { "$value": "{primitive.color.neutral.100}" },
+      "text.muted": { "$value": "{primitive.color.neutral.300}" },
+      "border.subtle": { "$value": "#34342f" },
+      "accent.default": { "$value": "#4fb59c" },
+      "accent.hover": { "$value": "#6cc7b0" },
+      "accent.on": { "$value": "#0d1f1a" },
+      "status.danger": { "$value": "#f2928b" },
+      "focus.ring": { "$value": "#4fb59c" }
+    }
+  },
+  "component": {
+    "button.primary.bg": { "$value": "{semantic.light.accent.default}" },
+    "button.primary.fg": { "$value": "{semantic.light.accent.on}" },
+    "button.radius": { "$value": "{primitive.radius.control}" }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "skill": "testing-qa",
+  "should_trigger": [
+    "Set up a test suite for my Express API.",
+    "Write Playwright tests for the signup flow.",
+    "Check that my landing page looks right on mobile and tablet.",
+    "Run an accessibility check on this site and tell me if it meets WCAG.",
+    "Which test runner should I use for this Go and TypeScript monorepo?"
+  ],
+  "should_not_trigger": [
+    "Why does this function throw a null pointer exception?",
+    "Profile the slow database query on the reports page.",
+    "Do a threat model for my payment service.",
+    "Write the marketing copy for the pricing page."
+  ],
+  "tasks": [
+    {
+      "prompt": "Verify the new pricing page UI before release.",
+      "checks": [
+        "Runs or emulates screenshots at 375, 768 and 1440 px and views them",
+        "Reports horizontal overflow and console errors",
+        "Does a keyboard focus walkthrough",
+        "Does not claim WCAG compliance from an axe run alone"
+      ]
+    },
+    {
+      "prompt": "Add tests to this Python service that has none.",
+      "checks": [
+        "Detects the stack and uses pytest",
+        "Prioritises tests by risk",
+        "Covers error and boundary cases",
+        "Shows new tests fail when the code is broken"
+      ]
+    },
+    {
+      "prompt": "Is our app accessible? Give me a report.",
+      "checks": [
+        "Combines automated scan with manual keyboard checks",
+        "Lists what was not tested",
+        "Uses wording like no automatically detectable violations, not compliant",
+        "Provides issues with location and criterion"
+      ]
+    }
+  ]
+}

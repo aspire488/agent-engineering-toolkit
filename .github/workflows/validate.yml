@@ -1,0 +1,56 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  toolkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Validate skills, agents, evals, plugin metadata and generated files
+        run: node scripts/validate.mjs
+      - name: Installer and script tests
+        run: node --test test/*.test.mjs
+      - name: Secret scan
+        run: node scripts/secret-scan.mjs
+      - name: Installer smoke test (all hosts, temp project)
+        run: |
+          d=$(mktemp -d)
+          node bin/aet.mjs install --all --agent all --dir "$d"
+          node bin/aet.mjs doctor --dir "$d"
+
+  templates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [static-website, portfolio, landing-page, crud-app, auth-starter, dashboard, supabase-starter, convex-starter]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install (only templates with dependencies)
+        working-directory: templates/${{ matrix.template }}
+        run: if [ -f package-lock.json ]; then npm ci --ignore-scripts; fi
+      - name: Build (if defined)
+        working-directory: templates/${{ matrix.template }}
+        run: npm run build --if-present
+      - name: Test
+        working-directory: templates/${{ matrix.template }}
+        run: npm test

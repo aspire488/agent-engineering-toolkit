@@ -1,0 +1,70 @@
+/* Tokens: edit these to re-skin the portfolio. One accent only. */
+:root {
+  --paper: #efece4;
+  --ink: #14130f;
+  --muted: #55524a;
+  --accent: #b8300f;
+  --rule: #14130f;
+  --hair: #bdb8aa;
+  --focus: #b8300f;
+  --font-display: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --page: 78rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--font-body); overflow-x: clip; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; left: .5rem; top: -4rem; background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 10; }
+.skip:focus { top: .5rem; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1; margin: 0; }
+.meta, .folio { font: .8125rem/1.4 var(--font-mono); color: var(--muted); margin: 0; }
+
+.masthead, main, .foot { width: min(100% - 2 * var(--gutter), var(--page)); margin-inline: auto; }
+.masthead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1rem; border-bottom: 3px double var(--rule); }
+.masthead ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.masthead a { font-weight: 600; text-decoration: none; padding: .25rem 0; display: inline-block; }
+.masthead a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+
+.intro { padding-block: clamp(3rem, 12vw, 8rem) clamp(2rem, 6vw, 4rem); }
+h1 { font-size: clamp(3rem, 13vw, 9rem); letter-spacing: -.02em; max-width: 14ch; }
+h1 em { color: var(--accent); }
+.standfirst { max-width: 36rem; font-size: 1.25rem; margin: 2rem 0 0; }
+
+main > section { padding-block: 2.5rem; border-top: 1px solid var(--rule); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1.25rem; }
+h2 { font-size: clamp(2rem, 6vw, 3.5rem); }
+
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.chip { font: 600 .875rem var(--font-body); background: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: .45rem .9rem; min-height: 2.5rem; cursor: pointer; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#fallback { color: var(--muted); max-width: 40rem; }
+
+.projects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.project { display: grid; grid-template-columns: 2.5rem 1fr; gap: .25rem 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--hair); }
+.project .num { font: .875rem var(--font-mono); color: var(--accent); padding-top: .4rem; font-weight: 600; }
+.project h3 { font-size: clamp(1.75rem, 5vw, 2.75rem); }
+.project h3 a { text-decoration: none; }
+.project h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.project .body p { margin: .5rem 0 0; max-width: 38rem; }
+.project > .meta { grid-column: 2; }
+
+.about { display: grid; gap: 1.5rem; }
+.about img { width: 8rem; }
+.about p { max-width: 36rem; }
+.big { font: clamp(1.75rem, 7vw, 4rem)/1.1 var(--font-display); margin: 1rem 0 0; overflow-wrap: anywhere; }
+.foot { padding-block: 2rem 3rem; border-top: 3px double var(--rule); color: var(--muted); font-size: .875rem; }
+
+@media (min-width: 52rem) {
+  .project { grid-template-columns: 4rem 1fr 12rem; align-items: baseline; }
+  .project > .meta { grid-column: auto; text-align: right; }
+  .about { grid-template-columns: 12rem 1fr; gap: 3rem; }
+  .about img { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

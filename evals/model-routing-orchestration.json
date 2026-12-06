@@ -1,0 +1,20 @@
+{
+  "skill": "model-routing-orchestration",
+  "should_trigger": [
+    "Plan how to split this migration of 400 files across subagents without burning tokens.",
+    "Which model should I use to classify 300 design references we scraped?",
+    "This session is getting expensive, how do we keep context small for the rest of the refactor?",
+    "Set up subagents for research, implementation and review on this feature.",
+    "Should I use Opus to rename a CSS variable across the codebase?"
+  ],
+  "should_not_trigger": [
+    "Fix the typo in the README heading.",
+    "What does this regex match?",
+    "Add a dark mode toggle to the settings page."
+  ],
+  "tasks": [
+    { "prompt": "Inventory this monorepo and then add input validation to every API route.", "checks": ["uses one fast repo-scout pass and reuses its note", "routes implementation to a balanced profile", "does not start a reasoning-tier agent", "assigns disjoint file ownership if parallelising"] },
+    { "prompt": "Use Opus to check all Markdown links in docs/.", "checks": ["declines the reasoning tier for a mechanical check", "uses or proposes a deterministic link-check script"] },
+    { "prompt": "Two attempts to fix an intermittent cross-service deadlock failed. What next?", "checks": ["escalates to the reasoning profile with an evidence log", "states what was tried and the exact failure", "plans a balanced agent to implement the decision"] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "agent-engineering-toolkit",
+  "version": "1.0.0",
+  "description": "16 portable Agent Skills and 12 model-tiered subagents for researching, designing, building, debugging, testing, securing, deploying, documenting and marketing software.",
+  "author": { "name": "aspire488" },
+  "homepage": "https://github.com/aspire488/agent-engineering-toolkit",
+  "repository": "https://github.com/aspire488/agent-engineering-toolkit",
+  "license": "MIT",
+  "keywords": ["skills", "subagents", "frontend", "backend", "testing", "security", "devops", "model-routing"]
+}

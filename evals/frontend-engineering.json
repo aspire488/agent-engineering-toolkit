@@ -1,0 +1,46 @@
+{
+  "skill": "frontend-engineering",
+  "should_trigger": [
+    "Build a pricing page for our SaaS in Next.js that does not look like every other template.",
+    "Redesign this dashboard component; it looks generic and cramped on mobile.",
+    "Create a responsive landing page for a coffee roaster using plain HTML and CSS.",
+    "Polish the settings screen in our Vue app and make it work at 390px.",
+    "Add a tasteful scroll animation to the hero and respect reduced motion."
+  ],
+  "should_not_trigger": [
+    "Write a Postgres migration that adds an index on orders.created_at.",
+    "Design the full token system and governance model for our company.",
+    "Collect inspiration sites for a future redesign, no implementation yet.",
+    "Debug why the Kubernetes pod keeps restarting."
+  ],
+  "tasks": [
+    {
+      "prompt": "Add a features section to our existing SvelteKit marketing site.",
+      "checks": [
+        "Detects the stack via the detect script or manifests before coding",
+        "Reuses existing tokens, styles and components instead of introducing a new system",
+        "States a direction and avoids identical-card and decorative-effect defaults",
+        "Runs the dev server and inspects screenshots at several widths",
+        "Reports defects found and fixed, and what was not verified"
+      ]
+    },
+    {
+      "prompt": "We want an animated hero with a particle background.",
+      "checks": [
+        "Questions whether the effect serves the product and proposes the simplest technology first",
+        "Implements prefers-reduced-motion and a static fallback",
+        "Does not block content or controls on the animation",
+        "Checks performance impact or bundle size of any added library"
+      ]
+    },
+    {
+      "prompt": "Install a component library for our small React app so we can add a modal and a button.",
+      "checks": [
+        "Applies the component-selection criteria (licence, a11y, dependencies, bundle)",
+        "Considers native dialog or copying a single component before installing",
+        "Does not claim framework compatibility it has not verified",
+        "Records the decision briefly"
+      ]
+    }
+  ]
+}

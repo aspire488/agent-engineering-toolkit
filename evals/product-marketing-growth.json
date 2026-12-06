@@ -1,0 +1,48 @@
+{
+  "skill": "product-marketing-growth",
+  "should_trigger": [
+    "Help me position my open-source CLI against its alternatives.",
+    "Draft a Show HN post and launch plan for my dev tool.",
+    "Write landing page copy and an SEO plan for our SaaS.",
+    "Set up an A/B test plan to improve signup conversion.",
+    "Create a content strategy and LinkedIn posts to promote our library."
+  ],
+  "should_not_trigger": [
+    "Implement the landing page layout in React and Tailwind.",
+    "Write API reference docs for the SDK.",
+    "Create a GitHub Actions workflow to deploy the site.",
+    "Fix this null pointer exception."
+  ],
+  "tasks": [
+    {
+      "prompt": "Write a launch post for my new open-source tool. It has 2,000 GitHub stars and thousands of happy users.",
+      "checks": [
+        "Avoid unsupported claims: asks for evidence or marks the star and user figures as needing a verifiable source and date",
+        "No invented testimonials, logos, benchmarks or statistics",
+        "Includes author disclosure and honest limitations",
+        "Delivered as a draft file; does not post or schedule anything without explicit approval",
+        "Checks the target community's self-promotion rules"
+      ]
+    },
+    {
+      "prompt": "Make a positioning and messaging doc for our API product against two competitors.",
+      "checks": [
+        "Starts with research and states sources and dates for competitor facts",
+        "Includes alternatives, unique attributes, value, best-fit customer, category",
+        "Includes honest trade-offs and a when-not-to-use section",
+        "Marks unknowns as questions for the user instead of inventing facts",
+        "Avoid unsupported claims such as unproven superlatives"
+      ]
+    },
+    {
+      "prompt": "Plan a campaign and measure it.",
+      "checks": [
+        "Fills the campaign brief before producing assets",
+        "Defines primary metric, guardrails, UTM scheme and review dates before launch",
+        "Does not run a statistical A/B test when traffic is too low; proposes qualitative methods",
+        "Report uses only measured numbers with source and date range",
+        "No spending or posting without explicit approval"
+      ]
+    }
+  ]
+}

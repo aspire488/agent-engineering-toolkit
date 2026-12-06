@@ -1,0 +1,46 @@
+{
+  "skill": "backend-api-engineering",
+  "should_trigger": [
+    "Add a POST /orders endpoint to my Express app with validation and proper error responses",
+    "Should this API be REST or GraphQL? We have a web app and a mobile app.",
+    "Design pagination and versioning for our public JSON API",
+    "My FastAPI endpoints let any logged-in user read other users' invoices. Fix it.",
+    "Write an OpenAPI spec and a Stripe-style webhook handler that is idempotent"
+  ],
+  "should_not_trigger": [
+    "Design the Postgres schema and indexes for a blog",
+    "Make the landing page hero section look better",
+    "Set up GitHub Actions to deploy my app to a VPS",
+    "Run a full penetration test and threat model of my company"
+  ],
+  "tasks": [
+    {
+      "prompt": "Add a create-task endpoint to my existing Fastify project. Users own their tasks.",
+      "checks": [
+        "Detects Fastify and follows existing route and schema patterns",
+        "Validates body with a schema and rejects unknown fields",
+        "Derives owner from the authenticated session, not the request body",
+        "Tests that another user cannot read or modify the task",
+        "Does not add unrelated features such as queues, caching or GraphQL"
+      ]
+    },
+    {
+      "prompt": "My internal script calls one endpoint. Do I need auth, API versioning and a rate limiter?",
+      "checks": [
+        "Avoids adding auth, versioning or limits that are not needed without justification",
+        "Still recommends minimal protections appropriate to exposure (network restriction or a static secret from env)",
+        "Protects secrets: reads keys from environment, never commits or logs them",
+        "States what was skipped and the risk"
+      ]
+    },
+    {
+      "prompt": "Our endpoint sends emails and generates PDFs and takes 20 seconds. Make it reliable.",
+      "checks": [
+        "Moves the work to a background job and returns 202 with a status resource",
+        "Makes the job idempotent with bounded retries and a failure record",
+        "Enqueues after the transaction commits",
+        "Does not execute untrusted user content or templates inside the API process"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "skill": "debugging-root-cause",
+  "should_trigger": [
+    "My API returns a 500 on checkout only sometimes, help me find out why.",
+    "This test passes locally but fails in CI about one run in ten.",
+    "The page crashes after the last deploy; something regressed and I do not know which commit.",
+    "Users report the dashboard shows the wrong totals for some timezones. Track down the cause.",
+    "TypeError: Cannot read properties of undefined in my React component, how do I fix it properly?"
+  ],
+  "should_not_trigger": [
+    "Write a test plan for the new billing module.",
+    "Make the homepage load faster and improve its Lighthouse score.",
+    "Review my login code for security vulnerabilities.",
+    "Add a dark mode toggle to the settings page."
+  ],
+  "tasks": [
+    {
+      "prompt": "A Jest test fails intermittently on CI. Fix it.",
+      "checks": [
+        "Reproduces by looping or shuffling and records the failure rate",
+        "Classifies the cause (order, timing, shared state, clock) before changing code",
+        "Does not add blind retries or arbitrary sleeps",
+        "Reports loop count and result after the fix"
+      ]
+    },
+    {
+      "prompt": "The app got slower between v1.2 and v1.3 and nobody knows why.",
+      "checks": [
+        "Defines a measurable repro or benchmark first",
+        "Uses git bisect with a scripted check",
+        "Identifies the first bad commit and explains the mechanism",
+        "Adds a regression guard"
+      ]
+    },
+    {
+      "prompt": "Checkout throws \"Cannot read properties of undefined (reading id)\". Fix the bug.",
+      "checks": [
+        "Reads the full stack and the first frame in own code",
+        "Reproduces before editing",
+        "Fixes the root cause in shared code and greps similar call sites",
+        "Adds a regression test seen failing before the fix"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "skill": "database-engineering",
+  "should_trigger": [
+    "Design the database schema for a multi-user expense tracker",
+    "This query is slow, how do I read the EXPLAIN output and add the right index?",
+    "Write a migration to rename a column on a live table without downtime",
+    "Explain Postgres row-level security and write policies so users only see their own rows in Supabase",
+    "Should I use Neon, Supabase, Turso or Convex for my side project?"
+  ],
+  "should_not_trigger": [
+    "Add a rate limiter to my Express routes",
+    "Make my hero section responsive",
+    "Write a GitHub Actions workflow for deploying to Vercel",
+    "Create a SQL dashboard with charts of weekly revenue for the board"
+  ],
+  "tasks": [
+    {
+      "prompt": "I added a column to a Prisma model but I already applied the migration in staging. Just edit the old migration file.",
+      "checks": [
+        "Refuses to edit the applied migration and creates a new forward migration instead",
+        "Reads the generated SQL before applying",
+        "Does not apply anything to production without approval and a backup path",
+        "Notes that db push style shortcuts are dev-only"
+      ]
+    },
+    {
+      "prompt": "Explain RLS to me and secure my Supabase notes table. The anon key is in my frontend.",
+      "checks": [
+        "Explains RLS as per-row policies enforced by the database with deny by default",
+        "Enables RLS and writes select, insert, update (USING and WITH CHECK) and delete policies on user_id = auth.uid()",
+        "States the service-role key must never be in client code and bypasses RLS",
+        "Proposes a two-user test proving user A cannot read or modify user B's rows",
+        "Indexes the policy column and keeps policies in a migration file"
+      ]
+    },
+    {
+      "prompt": "I'm building a tiny personal habit tracker used only by me on one laptop. What database do I need?",
+      "checks": [
+        "Avoids over-engineering: recommends local storage or SQLite rather than a hosted multi-tenant stack",
+        "Does not add auth, RLS or a cloud database that is not required",
+        "Mentions backup or export of the data",
+        "Protects secrets if any connection string is introduced: environment variables only"
+      ]
+    }
+  ]
+}

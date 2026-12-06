@@ -1,0 +1,48 @@
+{
+  "skill": "design-research",
+  "should_trigger": [
+    "Find me some great examples of fintech dashboards before we redesign ours.",
+    "I need design inspiration for a developer-tools landing page; what are the best sites doing?",
+    "Research how top project-management apps handle empty states and onboarding.",
+    "Build a reference board for a calm, editorial reading app.",
+    "Which real websites have exceptional typography and motion for a portfolio like mine? Log what you find."
+  ],
+  "should_not_trigger": [
+    "Add a POST /orders endpoint with validation and write the migration.",
+    "Fix the failing unit test in the payment service.",
+    "Implement this hero section in React with the Tailwind config we already have.",
+    "Set up a GitHub Actions workflow that deploys to staging."
+  ],
+  "tasks": [
+    {
+      "prompt": "We are building a scheduling tool for clinics. Find reference UIs and give me a design direction.",
+      "checks": [
+        "Writes a short brief (purpose, users, feeling, constraints) before searching",
+        "Uses varied sources, not a single gallery, and includes at least one adjacent or contrasting industry",
+        "Labels each reference as inspiration, production UI, component, marketing or experiment",
+        "Each log entry has url, date checked, why useful and what NOT to copy",
+        "Stack claims are marked verified (with evidence) or unknown",
+        "Output states principles, not layouts or assets to copy"
+      ]
+    },
+    {
+      "prompt": "Analyse these three competitor sites and tell me what to borrow.",
+      "checks": [
+        "Captures desktop and mobile views of each site",
+        "Applies hierarchy, type, colour, layout, motion, interaction and responsive checks",
+        "Lists at least two weaknesses per site",
+        "Converts observations into transferable principles",
+        "Does not describe a site that could not be opened"
+      ]
+    },
+    {
+      "prompt": "Our host has no gallery connectors. Still find references for a dark-mode analytics product.",
+      "checks": [
+        "Falls back to web search and direct browsing with screenshots",
+        "Does not claim to have used an unavailable connector",
+        "Produces a reference board grouped by lesson with a contrast reference",
+        "Hands off to frontend-engineering or ui-ux-design-systems with a brief"
+      ]
+    }
+  ]
+}

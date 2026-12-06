@@ -1,0 +1,35 @@
+name: Platform support
+description: Add or correct support for a coding agent platform
+labels: [platform]
+body:
+  - type: markdown
+    attributes:
+      value: Adapters need official documentation. Unverified platforms stay manual until a source exists.
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and version
+      placeholder: Cursor 2.x
+    validations: { required: true }
+  - type: textarea
+    id: docs
+    attributes:
+      label: Official documentation links
+      description: Links for skills folders, subagent files, instruction files, MCP, hooks and plugins.
+    validations: { required: true }
+  - type: textarea
+    id: paths
+    attributes:
+      label: Paths and formats you confirmed
+      description: Project and user skills paths, agent file location and format, supported frontmatter fields.
+    validations: { required: true }
+  - type: textarea
+    id: unknown
+    attributes:
+      label: What you could not confirm
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I can open a PR and test it on this platform

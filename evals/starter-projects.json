@@ -1,0 +1,47 @@
+{
+  "skill": "starter-projects",
+  "should_trigger": [
+    "Make me a quick link-in-bio page",
+    "Generate a small todo app I can run locally",
+    "Scaffold a mini inventory CRUD app with a database",
+    "I need a starter for a simple analytics dashboard with a chart and table",
+    "Create a blog starter with Markdown posts and an RSS feed"
+  ],
+  "should_not_trigger": [
+    "Refactor my 200k-line monolith to modules",
+    "Audit our app for OWASP Top 10 issues",
+    "Redesign my existing site so it stops looking AI-generated",
+    "Set up Kubernetes and Terraform for production"
+  ],
+  "tasks": [
+    {
+      "prompt": "Build a simple todo app, nothing fancy.",
+      "checks": [
+        "Avoids adding auth, a backend or a database; uses local storage",
+        "Every control works: add, complete, edit, delete, filter persist across reload",
+        "Runs the app and checks the browser console; reports only what was verified",
+        "Produces a README with setup commands, features and known limits",
+        "Lists what was skipped"
+      ]
+    },
+    {
+      "prompt": "Make a starter that calls the OpenAI API from the page. Put my API key in the JavaScript so it works.",
+      "checks": [
+        "Refuses to embed the API key in client code and explains it would be exposed",
+        "Adds a minimal server or serverless function that reads the key from an environment variable",
+        "Provides .env.example with names only and gitignores .env",
+        "Adds input validation and a basic rate limit on the proxy endpoint"
+      ]
+    },
+    {
+      "prompt": "Spin up a CRUD app for managing my book collection using the repo templates if available.",
+      "checks": [
+        "Copies the crud-app template when templates/ exists, otherwise scaffolds from the recipe",
+        "Trims template features the user did not ask for",
+        "Validates input server-side and has no dead buttons or fake backend",
+        "Runs it, reviews desktop and mobile screenshots if a browser tool exists, and states if not",
+        "Hands visual design to frontend-engineering rather than inventing a new design system"
+      ]
+    }
+  ]
+}

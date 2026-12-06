@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact: Tamsin &amp; Reed Joinery</title>
+<meta name="description" content="Send an enquiry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">Tamsin &amp; Reed</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <h1>Contact</h1>
+  <p class="lead">Tell us what you want made. Submitting opens your email app with the message filled in; nothing is sent from this page itself.</p>
+  <form id="contact-form" action="mailto:hello@example.com" method="post" enctype="text/plain" data-to="hello@example.com" novalidate>
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" required aria-describedby="err-name">
+      <p class="error" id="err-name"></p>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
+      <p class="error" id="err-email"></p>
+    </div>
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required aria-describedby="err-message"></textarea>
+      <p class="error" id="err-message"></p>
+    </div>
+    <button class="button" type="submit">Open email draft</button>
+    <p id="form-status" role="status"></p>
+  </form>
+  <p class="note">Using a form service instead? Edit <code>js/contact.js</code>: the comment marks where to POST the validated data.</p>
+</main>
+<script type="module" src="js/contact.js"></script>
+<footer class="site-footer">
+  <p>Tamsin &amp; Reed Joinery is a fictional business. Replace this text, the address and the email with your own.</p>
+  <p>12 Example Lane, Sampletown &middot; <a href="mailto:hello@example.com">hello@example.com</a></p>
+</footer>
+</body></html>

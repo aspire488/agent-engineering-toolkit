@@ -1,0 +1,8 @@
+[
+  { "title": "Ledgerline", "summary": "Double-entry bookkeeping library with a plain-text journal format.", "year": 2025, "tags": ["library", "typescript"], "url": "https://example.com/ledgerline" },
+  { "title": "Fieldnotes", "summary": "Offline-first note app for surveyors, syncing when a signal returns.", "year": 2025, "tags": ["web", "typescript", "design"], "url": "https://example.com/fieldnotes" },
+  { "title": "Kiln", "summary": "Static site generator in 400 lines of Go, built for documentation.", "year": 2024, "tags": ["tooling", "go"], "url": "https://example.com/kiln" },
+  { "title": "Tidemark", "summary": "Tide and weather dashboard for small-boat sailors, designed and built end to end.", "year": 2024, "tags": ["web", "design"], "url": "https://example.com/tidemark" },
+  { "title": "Plainsight", "summary": "Linter that flags unclear error messages in CLI tools.", "year": 2023, "tags": ["tooling", "go"], "url": "https://example.com/plainsight" },
+  { "title": "Quire", "summary": "Typesetting helpers that turn markdown into print-ready PDFs.", "year": 2023, "tags": ["library", "design"], "url": "https://example.com/quire" }
+]

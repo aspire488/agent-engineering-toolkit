@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plumbline: catch config drift before it ships</title>
+<meta name="description" content="Plumbline is a fictional CLI that diffs deployed config against your repository. This is a landing page template.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="notice">Template notice: Plumbline is a fictional product. Replace the name, copy and prices.</p>
+<header class="top">
+  <a class="logo" href="#main"><img src="img/mark.svg" width="28" height="28" alt="">Plumbline</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Catch config drift before it ships.</h1>
+        <p class="lead">Plumbline compares the environment variables and settings running in production with what your repository says should be there, and fails the build when they differ.</p>
+        <p><a class="cta" href="#pricing">Start free</a></p>
+        <p class="aside"><a href="#how">See how it works</a></p>
+      </div>
+      <figure class="term">
+        <figcaption>Illustrative output</figcaption>
+<pre><code>$ plumbline check --env production
+<span class="ok">ok</span>    DATABASE_POOL_SIZE   20
+<span class="bad">drift</span> CACHE_TTL            repo: 300  live: 30
+<span class="bad">drift</span> FEATURE_NEW_CHECKOUT repo: off  live: on
+<span class="warn">extra</span> DEBUG_SQL            live only
+
+2 drifted, 1 unmanaged. exit 1</code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ps" aria-labelledby="ps-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="ps-h">The problem</h2>
+        <p>Someone changes a setting in a dashboard during an incident. It works, nobody writes it down, and three weeks later staging and production quietly disagree.</p>
+      </div>
+      <div>
+        <h2>The fix</h2>
+        <p>Make the repository the source of truth and check it on every deploy. Plumbline reads live config read-only and reports exactly which keys moved, and from what to what.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <h2 id="features-h">What it does</h2>
+      <dl class="features">
+        <div><dt>Read-only by design</dt><dd>It never writes to your environments. Credentials only need read scope.</dd></div>
+        <div><dt>Clear diffs</dt><dd>Each drifted key shows the repo value and the live value, with secrets masked.</dd></div>
+        <div><dt>Fits your CI</dt><dd>Non-zero exit code on drift, JSON output for dashboards and annotations.</dd></div>
+        <div><dt>Ignore rules</dt><dd>Mark keys as unmanaged in one file so noise does not hide real drift.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="how" class="dark" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps">
+        <li><h3>Describe</h3><p>List the keys you manage in <code>plumbline.toml</code>.</p></li>
+        <li><h3>Connect</h3><p>Give it read-only access to an environment.</p></li>
+        <li><h3>Gate</h3><p>Run <code>plumbline check</code> in CI and block the deploy on drift.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="quote-h">
+    <div class="wrap">
+      <h2 id="quote-h" class="sr">Customer quote placeholder</h2>
+      <figure class="quote">
+        <blockquote><p>Example quote &mdash; replace</p></blockquote>
+        <figcaption>Placeholder attribution &mdash; replace with a real, permissioned customer</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <h2 id="pricing-h">Pricing</h2>
+      <p>Example prices for the template. Yearly billing is 20% cheaper.</p>
+      <div id="billing" class="seg" role="group" aria-label="Billing period" hidden>
+        <button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-period="yearly" aria-pressed="false">Yearly</button>
+      </div>
+      <div class="plans">
+        <article class="plan" data-monthly="0">
+          <h3>Solo</h3>
+          <p class="price"><span class="amount">$0</span></p>
+          <p class="billing">Free forever</p>
+          <ul><li>1 project</li><li>2 environments</li><li>Community support</li></ul>
+        </article>
+        <article class="plan featured" data-monthly="15">
+          <h3>Team</h3>
+          <p class="price"><span class="amount">$15</span></p>
+          <p class="billing">per seat / month, billed monthly</p>
+          <ul><li>Unlimited projects</li><li>Unlimited environments</li><li>JSON and CI annotations</li></ul>
+        </article>
+        <article class="plan" data-monthly="40">
+          <h3>Business</h3>
+          <p class="price"><span class="amount">$40</span></p>
+          <p class="billing">per seat / month, billed monthly</p>
+          <ul><li>Everything in Team</li><li>Audit log export</li><li>Priority support</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap narrow">
+      <h2 id="faq-h">Questions</h2>
+      <details><summary>Does it change anything in production?</summary><p>No. It only reads configuration. Replace this answer with your product's real behaviour.</p></details>
+      <details><summary>Where do secrets go?</summary><p>Values are masked in output. Describe your real secret handling here.</p></details>
+      <details><summary>Can I self-host it?</summary><p>Placeholder answer. State clearly what is and is not supported.</p></details>
+      <details><summary>What happens if I cancel?</summary><p>Placeholder answer. Link to your actual terms.</p></details>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-h">
+    <div class="wrap">
+      <h2 id="final-h">Check your first environment today.</h2>
+      <p><a class="cta" href="#pricing">Start free</a></p>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p>Plumbline is a fictional product used in a landing page template. No real customers, numbers or claims.</p></div></footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

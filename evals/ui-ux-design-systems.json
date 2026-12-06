@@ -1,0 +1,46 @@
+{
+  "skill": "ui-ux-design-systems",
+  "should_trigger": [
+    "Audit our app for inconsistent colours, spacing and button styles.",
+    "Create design tokens with light and dark themes for our product.",
+    "Design the onboarding flow and empty states for our project-management app.",
+    "How should we structure filters and bulk actions in our data table?",
+    "Set up governance for our component library so variants stop multiplying."
+  ],
+  "should_not_trigger": [
+    "Implement rate limiting middleware for the Express API.",
+    "Write a SQL query to find duplicate customers.",
+    "Style this one landing page hero with a bolder look.",
+    "Find five inspiring portfolio websites for animation ideas."
+  ],
+  "tasks": [
+    {
+      "prompt": "Our CSS has hundreds of colours. Audit it and propose a token system.",
+      "checks": [
+        "Extracts actual values and counts usage from the code",
+        "Proposes primitive and semantic layers, with light and dark mappings",
+        "Checks contrast for token pairs in both themes",
+        "Plans an incremental migration using aliases, not a rewrite",
+        "Keeps a single source of truth"
+      ]
+    },
+    {
+      "prompt": "Design the sign-up and first-run flow for a budgeting app.",
+      "checks": [
+        "Defines user goal, steps, failure paths and success state",
+        "Includes empty, loading and error states with next actions",
+        "Applies form validation and accessibility rules",
+        "Asks only for information needed now"
+      ]
+    },
+    {
+      "prompt": "We already use shadcn/ui and Tailwind; create a design system.",
+      "checks": [
+        "Inventories and adopts the existing setup rather than replacing it",
+        "Maps tokens onto the existing theme mechanism",
+        "Defines component specs with states and keyboard behaviour",
+        "Renders or builds a sample page to verify, or states the gap"
+      ]
+    }
+  ]
+}

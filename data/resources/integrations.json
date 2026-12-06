@@ -1,0 +1,306 @@
+[
+  {
+    "name": "21st.dev MCP",
+    "url": "https://docs.21st.dev/mcp",
+    "domain": "frontend-ui-components",
+    "transport": "http (endpoint https://21st.dev/api/mcp; transport type not named on page)",
+    "install": {
+      "claude": "npx @21st-dev/cli@latest init --client claude (docs give no 'claude mcp add' line; --write writes the config)",
+      "other": "npx @21st-dev/cli@latest init --client <cursor|codex|vscode|devin> (windsurf is an alias for devin)"
+    },
+    "auth": "API key (created at https://21st.dev/mcp)",
+    "access": "freemium",
+    "tools": "search (free, metadata), search_logo (free), get_component (paid code retrieval), get_inspiration, generate (paid on free tier)",
+    "risks": "API key in client config. Docs do not say whether MCP can write to project files; the separate 21st CLI can publish and edit libraries. Free tier has no stated quota numbers on the page.",
+    "status": "partial",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "21st.dev skills (@21st-dev/cli install-skill)",
+    "url": "https://docs.21st.dev/cli/install-skill",
+    "domain": "frontend-ui-components",
+    "transport": "none (skills, not an MCP server)",
+    "install": {
+      "claude": "npx @21st-dev/cli install-skill (not verified: the docs page returned 404 and no install-skill command or list of the 7 skills was found in docs.21st.dev or the GitHub repo)",
+      "other": "unverified"
+    },
+    "auth": "unknown",
+    "access": "unknown",
+    "tools": "The 7 skills could not be enumerated from official docs. docs.21st.dev links an agent-skills index at https://21st.dev/.well-known/skills/index.json (not fetched).",
+    "risks": "Installing unreviewed skills runs instructions in the agent. Review the index before installing.",
+    "status": "unavailable",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "A1 Gallery MCP",
+    "url": "https://a1.gallery/mcp",
+    "domain": "design-inspiration-websites",
+    "transport": "http",
+    "install": {
+      "claude": "claude mcp add --transport http a1 --scope user https://www.a1.gallery/api/mcp  (then run /mcp to sign in)",
+      "other": "npx skills add a1-gallery/a1-mcp (skills; they need the MCP server connected). Cursor, Codex, Windsurf, VS Code, Zed and Figma setup steps exist but no commands are given."
+    },
+    "auth": "Account login, then sign-in via /mcp (auth protocol not named on page)",
+    "access": "freemium",
+    "tools": "get_design_brief, search_websites, browse_websites, get_website, search_sections, get_website_sections, search_pages, get_website_pages, analyze_section_content, analyze_design_tokens, get_similar_websites, compare_websites, get_recently_added, browse_fonts, get_font, find_font_pairings, browse_creators, get_creator, get_design_filters, list_boards, get_board, save_to_board, remove_from_board",
+    "risks": "Free: 30 tool calls per week. Pro: 2,000 calls per day. One account can pull full records for 300 sites per day. save_to_board and remove_from_board write to the user's A1 account.",
+    "status": "verified",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "GetLayers MCP",
+    "url": "https://getlayers.ai/mcp",
+    "domain": "design-assets-generation",
+    "transport": "http (remote endpoint https://mcp.getlayers.ai/mcp; transport type not named on page)",
+    "install": {
+      "claude": "In Claude Code: /plugin marketplace add textura-agency/getlayers-plugin then /plugin install getlayers@getlayers. Claude app: add custom connector with https://mcp.getlayers.ai/mcp.",
+      "other": "Cursor mcp.json: {\"mcpServers\":{\"getlayers\":{\"url\":\"https://mcp.getlayers.ai/mcp\"}}}. Codex: codex mcp add getlayers -- npx -y mcp-remote https://mcp.getlayers.ai/mcp"
+    },
+    "auth": "OAuth via browser sign-in with a GetLayers account (no API key)",
+    "access": "paid",
+    "tools": "getlayers_start, getlayers_plan, getlayers_state_schema, getlayers_search, getlayers_browse, getlayers_explore, getlayers_materialize, getlayers_source, getlayers_figma_match, getlayers_scene_lab, getlayers_tools, getlayers_tool_look, getlayers_my_favourites, getlayers_reproduce, getlayers_generation_models, getlayers_generation_upload, getlayers_generate, getlayers_generation_status, getlayers_generation_cancel, getlayers_upscale, getlayers_remove_background, getlayers_generate_model, getlayers_model_status, getlayers_texture_model, getlayers_remesh_model, getlayers_my_models, getlayers_compositions, getlayers_palettes, getlayers_fonts (29 total)",
+    "risks": "Requires a Full Stack Lifetime subscription. Generation (image, video, 3D, upscale, background removal) spends credits. Third-party plugin marketplace install runs with the user's account.",
+    "status": "verified",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Curated.design MCP",
+    "url": "https://curated.design/mcp/",
+    "domain": "design-inspiration-sections",
+    "transport": "http (remote)",
+    "install": {
+      "claude": "claude mcp add --transport http curated https://curated.design/api/mcp/  (if sign-in does not start: claude mcp login curated)",
+      "other": "Codex: codex mcp add curated --url https://curated.design/api/mcp/ then codex mcp login curated. Cursor: add {\"curated\":{\"url\":\"https://curated.design/api/mcp/\"}} under mcpServers. OpenCode: add {\"curated\":{\"type\":\"remote\",\"url\":\"https://curated.design/api/mcp/\"}} under mcp, then opencode mcp auth curated."
+    },
+    "auth": "OAuth (sign-in on first call) or API key sent as Authorization: Bearer crd_...",
+    "access": "paid",
+    "tools": "plan_page, search_sections, get_section, get_design_system, search_sites, get_site, list_facets, whoami",
+    "risks": "Page states the MCP server and REST API are included in Pro ($9/month or $90/year). Free tier searches the library and opens free sections only. API key is a bearer credential.",
+    "status": "verified",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Figma Dev Mode MCP server",
+    "url": "https://developers.figma.com/docs/figma-mcp-server/",
+    "domain": "design-tool",
+    "transport": "http (remote https://mcp.figma.com/mcp); desktop server runs locally via the Figma app",
+    "install": {
+      "claude": "claude plugin install figma@claude-plugins-official (recommended, may be blocked by org policy); or claude mcp add --transport http figma https://mcp.figma.com/mcp (project) / claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp (all projects). Then /mcp, select figma, Authenticate.",
+      "other": "Not verified for other clients (client table on docs page not fetched in full)."
+    },
+    "auth": "OAuth (browser Allow access after /mcp Authenticate)",
+    "access": "paid",
+    "tools": "Only get_comments named in docs. Docs also cover design-context extraction, code from frames, FigJam and Make resources, and write-to-canvas (remote only). Full tool list is on a separate tools page (not fetched).",
+    "risks": "Desktop server needs a Dev or Full seat on Professional, Education, Organization, Government or Enterprise plans. Writing to canvas outside drafts needs a Full seat. Write tools change Figma files.",
+    "status": "partial",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Playwright MCP",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "domain": "browser-automation-testing",
+    "transport": "stdio (default, via npx); http with --port",
+    "install": {
+      "claude": "claude mcp add playwright npx @playwright/mcp@latest",
+      "other": "Codex: codex mcp add playwright npx \"@playwright/mcp@latest\". VS Code: code --add-mcp '{\"name\":\"playwright\",\"command\":\"npx\",\"args\":[\"@playwright/mcp@latest\"]}'. Docker: docker run -i --rm --init --pull=always mcr.microsoft.com/playwright/mcp"
+    },
+    "auth": "none (browser state via --storage-state or user data dir)",
+    "access": "free",
+    "tools": "browser_navigate, browser_click, browser_type, browser_fill_form, browser_select_option, browser_press_key, browser_snapshot, browser_take_screenshot, browser_network_requests, browser_console_messages, browser_tabs, browser_file_upload, browser_pdf_save, browser_evaluate, browser_run_code_unsafe. Extra tools via --caps.",
+    "risks": "Apache-2.0, Node 20+. Not a security boundary. browser_run_code_unsafe is RCE-equivalent. Persistent profiles keep logged-in sessions. --host 0.0.0.0 exposes it on all interfaces. --allow-unrestricted-file-access lifts file limits.",
+    "status": "verified",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Chrome DevTools MCP",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "domain": "browser-debugging-performance",
+    "transport": "stdio (npx)",
+    "install": {
+      "claude": "/plugin marketplace add ChromeDevTools/chrome-devtools-mcp then /plugin install chrome-devtools-mcp@chrome-devtools-plugins (no 'claude mcp add' line documented)",
+      "other": "Generic config running npx -y chrome-devtools-mcp@latest; CLI: npm i chrome-devtools-mcp@latest -g. Codex, Copilot/VS Code and Gemini CLI have plugin commands on the docs page."
+    },
+    "auth": "none documented",
+    "access": "free",
+    "tools": "Performance tracing and insights, network request analysis, screenshots, console messages with source-mapped stacks, Puppeteer-based automation with auto-waits; skills for debugging, a11y, cookies, LCP, memory leaks",
+    "risks": "Exposes browser contents to the MCP client (may include sensitive data). Only Chrome and Chrome for Testing officially supported. Sends trace URLs to Google CrUX API unless --no-performance-crux. Usage statistics on by default (--no-usage-statistics). Checks npm for updates by default.",
+    "status": "partial",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "GitHub MCP server",
+    "url": "https://github.com/github/github-mcp-server",
+    "domain": "source-control",
+    "transport": "http (remote https://api.githubcopilot.com/mcp/); stdio for the local Docker image",
+    "install": {
+      "claude": "Remote: docs link a Claude install guide (install-claude.md) but give no claude mcp add line. Local Docker: claude mcp add github -e GITHUB_PERSONAL_ACCESS_TOKEN=$GITHUB_PAT -- docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server",
+      "other": "VS Code one-click install (1.101+). Remote config uses \"type\": \"http\" with the URL above."
+    },
+    "auth": "OAuth (default for remote and local on github.com) or GitHub PAT via Authorization: Bearer / GITHUB_PERSONAL_ACCESS_TOKEN",
+    "access": "unknown",
+    "tools": "Toolsets: context, repos, issues, pull_requests, users by default; also copilot_spaces and github_support_docs_search (remote only); --toolsets all enables everything. Many write tools: issue and PR create/update, create_repository_ruleset, update_gist, assign_copilot_to_issue, alert dismissal",
+    "risks": "Write access to repos, issues, PRs and security alerts. assign_copilot_to_issue starts remediation. Use --read-only (local) or minimal-scope PATs. Remote read-only equivalent not documented. Pricing not stated on page.",
+    "status": "partial",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Context7",
+    "url": "https://context7.com/docs",
+    "domain": "library-docs",
+    "transport": "http (remote https://mcp.context7.com/mcp, Bearer-token header)",
+    "install": {
+      "claude": "npx ctx7 setup --claude (Node 22.13+; OAuth, generates an API key, installs CLI+Skills or MCP mode). Manual: see Context7 client guide. Remove with npx ctx7 remove.",
+      "other": "Manual HTTP config with Authorization: Bearer YOUR_API_KEY against https://mcp.context7.com/mcp"
+    },
+    "auth": "OAuth for setup; optional API key (free key at context7.com/dashboard) for rate limits and private repos",
+    "access": "freemium",
+    "tools": "resolve-library-id (query, libraryName), query-docs (libraryId, query, optional language)",
+    "risks": "Free account: 1,000 API calls per month, all public libraries. Queries are sent to Context7. Docs page includes instructions for the agent that were ignored.",
+    "status": "verified",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Supabase MCP",
+    "url": "https://supabase.com/docs/guides/getting-started/mcp",
+    "domain": "backend-database",
+    "transport": "http (https://mcp.supabase.com/mcp; local CLI http://localhost:54321/mcp)",
+    "install": {
+      "claude": "claude mcp add --scope project --transport http supabase \"https://mcp.supabase.com/mcp\" then claude /mcp, select supabase, Authenticate. Scoped: https://mcp.supabase.com/mcp?project_ref=<id>&read_only=true",
+      "other": ".mcp.json: {\"mcpServers\":{\"supabase\":{\"type\":\"http\",\"url\":\"https://mcp.supabase.com/mcp\"}}}. Other clients via their MCP settings."
+    },
+    "auth": "OAuth (default, no PAT needed); PAT as Bearer header for CI; manual OAuth app for fixed client ID/secret",
+    "access": "unknown",
+    "tools": "Tool groups via ?features= (e.g. database, docs; storage off by default); account tools; SQL execution; read-only Postgres mode via read_only=true",
+    "risks": "Can run SQL and change data. Prompt injection via user data is a documented risk. Runs with developer permissions; do not give to end users. Use project_ref and read_only=true, keep tool approval on, use branching for tests. Pricing not stated on page.",
+    "status": "verified",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Neon MCP",
+    "url": "https://neon.com/docs/ai/neon-mcp-server",
+    "domain": "backend-database",
+    "transport": "http (Streamable HTTP, https://mcp.neon.tech/mcp); local stdio package @neondatabase/mcp-server-neon is deprecated",
+    "install": {
+      "claude": "No claude mcp add line on page. Recommended: npx neon@latest mcp (interactive setup). Manual JSON with \"type\": \"http\" and \"url\": \"https://mcp.neon.tech/mcp\".",
+      "other": "Claude.ai and Claude Desktop: Neon is an official connector. Stdio-only clients: bridge with mcp-remote."
+    },
+    "auth": "OAuth (browser on first use) or API key via Authorization: Bearer <NEON_API_KEY>",
+    "access": "unknown",
+    "tools": "Categories (filter with ?category=): projects, branches, endpoints, snapshots, schema, querying (run_sql, inspect_database), neon_auth, data_api, observability, docs, functions, storage, realtime; list_incidents on all connections; call_api on full-access only. Read-only mode removes run_sql_transaction, get_connection_string, call_api.",
+    "risks": "Broad DB management capability. Add ?readonly=true for read-only. Neon advises dev/test only, not production, and no PII. DDL can run on temp branches. Secrets returned by tools reach the model provider. Use ?secrets=none, ?projectId=, ?roleName= to scope.",
+    "status": "partial",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Convex MCP",
+    "url": "https://docs.convex.dev/ai/convex-mcp-server",
+    "domain": "backend-database",
+    "transport": "stdio (started by command from MCP config)",
+    "install": {
+      "claude": "No claude mcp add line on page. Docs recommend installing the Convex plugin for Claude Code, which starts the server.",
+      "other": "MCP config command: npx -y convex@latest mcp start"
+    },
+    "auth": "Global credentials from npx convex login, or deployment key via CONVEX_DEPLOY_KEY (scoped to one deployment)",
+    "access": "unknown",
+    "tools": "status; tables, data, runOneoffQuery; functionSpec, run, logs; insights (unavailable when CONVEX_DEPLOY_KEY is set); envList, envGet, envSet, envRemove",
+    "risks": "Production deployments are read-only for non-PII tools by default. --dangerously-enable-production-deployments allows production writes. --cautiously-allow-production-pii unlocks PII reads (not env vars). --project-dir is not a security boundary. Own npx convex runs use full credentials unless a deploy key is set. Pricing not stated.",
+    "status": "partial",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Sentry MCP",
+    "url": "https://mcp.sentry.dev/",
+    "domain": "error-monitoring",
+    "transport": "http (https://mcp.sentry.dev/mcp, optionally scoped to /mcp/{organizationSlug}/{projectSlug})",
+    "install": {
+      "claude": "claude mcp add --transport http sentry https://mcp.sentry.dev/mcp/{organizationSlug}/{projectSlug}",
+      "other": "Alternative local stdio server via the Sentry CLI: sentry mcp (uses CLI login)."
+    },
+    "auth": "OAuth (first connection triggers sign-in)",
+    "access": "unknown",
+    "tools": "Not enumerated on page. Described as error search, performance analysis, issue triage, documentation reading, project management. ?experimental=1 enables forward-looking tools.",
+    "risks": "Scoping to a project is recommended; unscoped connections expose more discovery tools. Experimental flag may be unstable. Plan requirement not stated. Exposes issue and event data.",
+    "status": "partial",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Stripe MCP",
+    "url": "https://docs.stripe.com/mcp",
+    "domain": "payments",
+    "transport": "http (https://mcp.stripe.com)",
+    "install": {
+      "claude": "claude mcp add --transport http stripe https://mcp.stripe.com/  (then /mcp to authenticate with OAuth). Agent API key via .mcp.json headers Authorization: Bearer ${AGENT_API_KEY}. Recommended: stripe agent setup (Stripe CLI v1.43.3+).",
+      "other": "Codex: codex mcp add stripe --url https://mcp.stripe.com then codex mcp login stripe. Cursor and VS Code: url https://mcp.stripe.com. Claude Desktop: official Stripe connector."
+    },
+    "auth": "OAuth (refresh tokens expire after 14 days) or agent API key (full-access secret keys and non-agent restricted keys stop working 11 Jan 2027)",
+    "access": "unknown",
+    "tools": "stripe_api_search, stripe_api_details, stripe_api_read, stripe_api_write (any POST/PATCH/PUT/DELETE), get_stripe_account_info, stripe_analytics, search_stripe_documentation, stripe_implementation_planner, send_stripe_feedback; Treasury: get_balance_summary, convert_currency, send_money, transfer_money, setup_recipient; atlas_company_formation; stripe_directory_search (private preview)",
+    "risks": "PAYMENT-SENSITIVE. stripe_api_write can create charges-related objects, payment links, subscriptions, coupons and refunds; send_money, transfer_money and refunds need human confirmation in the Dashboard, but other writes may not. Enable tool-approval in the client. Use a sandbox and an agent key with minimal permissions. Stripe account required; no fee stated on page.",
+    "status": "verified",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Cloudflare MCP",
+    "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+    "domain": "deploy-infrastructure",
+    "transport": "http (Streamable HTTP): main https://mcp.cloudflare.com/mcp; also docs, containers, browser, dex, casb and agents-sdk servers",
+    "install": {
+      "claude": "/plugin marketplace add cloudflare/skills (bundles MCP servers and skills; no claude mcp add line on page)",
+      "other": "JSON mcpServers entry with \"url\": \"https://mcp.cloudflare.com/mcp\""
+    },
+    "auth": "OAuth (choose permissions at consent) or Cloudflare API token as Bearer for automation",
+    "access": "unknown",
+    "tools": "Not enumerated on page. Includes an execute tool that calls the Cloudflare API with the connection's credentials, and an optional submit_feedback tool.",
+    "risks": "Can change live account resources, not only read them. Grant minimum scopes and API token permissions. execute acts with full connection credentials. Pricing not stated.",
+    "status": "partial",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Vercel MCP",
+    "url": "https://vercel.com/docs/agent-resources/vercel-mcp",
+    "domain": "deploy-hosting",
+    "transport": "http (Streamable HTTP, https://mcp.vercel.com)",
+    "install": {
+      "claude": "claude mcp add --transport http vercel https://mcp.vercel.com then /mcp to authenticate",
+      "other": "npx -y add-mcp https://mcp.vercel.com -g (configures detected clients). Cursor and Windsurf JSON snippets; Codex: codex mcp add vercel --url https://mcp.vercel.com"
+    },
+    "auth": "OAuth",
+    "access": "freemium",
+    "tools": "Docs search, team/project/deployment management, deployment log analysis, Web Analytics queries (tool list at vercel.com/docs/agent-resources/vercel-mcp/tools, not fetched)",
+    "risks": "Available on all plans per docs (use subject to AI Product Terms). Grants the AI the same access as the user's Vercel account. Enable human confirmation for changes. Enterprise managed auth applies to teams.",
+    "status": "verified",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Semgrep MCP",
+    "url": "https://github.com/semgrep/mcp",
+    "domain": "security-static-analysis",
+    "transport": "stdio (default); streamable-http via semgrep-mcp -t streamable-http; sse legacy",
+    "install": {
+      "claude": "claude mcp add semgrep uvx semgrep-mcp",
+      "other": "Docker image defaults to SSE (use -t stdio for stdio). Hosted ChatGPT setup listed as no auth at mcp.semgrep.ai (experimental)."
+    },
+    "auth": "none for local scans; SEMGREP_APP_TOKEN (generated in Semgrep account Settings) needed for semgrep_findings",
+    "access": "unknown",
+    "tools": "security_check, semgrep_scan, semgrep_scan_with_custom_rule, get_abstract_syntax_tree, semgrep_findings (token), supported_languages, semgrep_rule_schema, write_custom_semgrep_rule prompt; resources semgrep://rule/schema and semgrep://rule/{rule_id}/yaml",
+    "risks": "Repository is archived and deprecated; updates moved to the main semgrep repo. Hosted endpoint is experimental and has no auth (anyone who can reach it can use it). Page does not say where scanned code is sent. Pricing not stated on page.",
+    "status": "partial",
+    "verified": "2026-12-06"
+  },
+  {
+    "name": "Firecrawl MCP",
+    "url": "https://docs.firecrawl.dev/mcp-server",
+    "domain": "web-scraping-search",
+    "transport": "http (https://mcp.firecrawl.dev/v2/mcp-oauth for OAuth; /v2/mcp with bearer key; /v2/mcp-search for the Claude connector)",
+    "install": {
+      "claude": "claude mcp add --web firecrawl https://mcp.firecrawl.dev/v2/mcp-search (as printed on the docs page; the --web flag is not a standard claude mcp add option and was not verified), then /reload-plugins or start a new session",
+      "other": "JSON config with \"type\": \"http\"; API-key variant uses https://mcp.firecrawl.dev/v2/mcp with a Bearer token"
+    },
+    "auth": "OAuth (browser sign-in, no key), API key as bearer token, or keyless",
+    "access": "freemium",
+    "tools": "Search, Scrape, Parse (keyless within daily limits). Alexandria data tools require an authenticated session. Map, crawl, extract and agent are not listed on this page.",
+    "risks": "Keyless use is limited to daily usage. Scraped pages come back into the model context. OAuth connections can be revoked on the Firecrawl MCP settings page. No further security guidance on the page.",
+    "status": "partial",
+    "verified": "2026-12-06"
+  }
+]

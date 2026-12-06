@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ines Example: developer</title>
+<meta name="description" content="Portfolio of Ines Example, a developer who builds tools and interfaces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="masthead">
+  <p class="folio">Portfolio, vol. 1</p>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <h1>Ines Example <em>builds tools people finish tasks with.</em></h1>
+    <p class="standfirst">Developer and occasional designer. This is a template: replace the name, the words and projects.json with your own.</p>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="section-head">
+      <h2 id="work-h">Selected work</h2>
+      <p id="count" class="meta" aria-live="polite"></p>
+    </div>
+    <div id="filters" class="filters" role="group" aria-label="Filter projects by tag"></div>
+    <p id="fallback">Projects are loaded from <a href="projects.json">projects.json</a> with JavaScript. Without JavaScript you can read that file directly.</p>
+    <ol id="project-list" class="projects"></ol>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-h">
+    <img src="img/portrait.svg" width="240" height="300" alt="Placeholder portrait: a simple figure in vermilion on black">
+    <div>
+      <h2 id="about-h">About</h2>
+      <p>Write two short paragraphs: what you make, and how you like to work. Keep it specific; name the kind of problems you enjoy.</p>
+      <p>Currently open to freelance work and small teams.</p>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p class="big"><a href="mailto:hello@example.com">hello@example.com</a></p>
+  </section>
+</main>
+<footer class="foot"><p>Set in Instrument Serif and Public Sans. Fictional person; replace everything.</p></footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

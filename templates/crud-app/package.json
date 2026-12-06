@@ -1,0 +1,13 @@
+{
+  "name": "crud-app-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini inventory: zero-dependency CRUD starter (node:http + node:sqlite)",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  }
+}

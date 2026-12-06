@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stockroom - mini inventory</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <h1>Stockroom</h1>
+    <p>A mini inventory ledger</p>
+  </header>
+  <main id="main">
+    <section class="panel" aria-labelledby="add-h">
+      <h2 id="add-h">Receive an item</h2>
+      <form id="create" novalidate>
+        <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" required maxlength="100" autocomplete="off"></div>
+        <div class="field"><label for="c-sku">SKU</label><input id="c-sku" name="sku" required maxlength="40" autocomplete="off" class="mono"></div>
+        <div class="field"><label for="c-qty">Quantity</label><input id="c-qty" name="quantity" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+        <div class="field"><label for="c-loc">Location</label><input id="c-loc" name="location" maxlength="100" autocomplete="off"></div>
+        <button type="submit" class="btn primary">Add item</button>
+        <p id="create-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="list-h">
+      <div class="bar">
+        <h2 id="list-h">On the shelves <span id="count" class="muted"></span></h2>
+        <div class="field search"><label for="q">Search name, SKU or location</label><input id="q" type="search" autocomplete="off"></div>
+      </div>
+      <p id="status" class="sr-only" role="status"></p>
+      <table>
+        <thead><tr><th scope="col">Item</th><th scope="col">SKU</th><th scope="col">Location</th><th scope="col">Quantity</th><th scope="col">Updated</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="muted" hidden>Nothing matches. Add an item above.</p>
+    </section>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirm-h">
+    <form method="dialog">
+      <h2 id="confirm-h">Delete this item?</h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button value="cancel" class="btn" autofocus>Keep it</button>
+        <button value="delete" class="btn danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
