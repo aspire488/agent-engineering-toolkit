@@ -82,6 +82,7 @@ test('dry-run changes nothing; unmanaged files are not overwritten without --for
   const dry = aet(['install', 'testing-qa', '--dir', dir, '--dry-run']);
   assert.equal(dry.status, 0);
   assert.match(dry.stdout, /would write/);
+  assert.match(dry.stdout, /dry run: [1-9]\d* written/, 'dry-run summary counts the planned writes');
   assert.ok(!existsSync(join(dir, '.claude')));
   mkdirSync(join(dir, '.claude/skills/testing-qa'), { recursive: true });
   writeFileSync(join(dir, '.claude/skills/testing-qa/SKILL.md'), 'mine');

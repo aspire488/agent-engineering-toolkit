@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-06
+
+### Fixed
+- `aet install --dry-run` now reports how many files it would write instead of `0 written`.
+
 ## [1.0.1] - 2026-12-06
 
 ### Security
@@ -26,5 +31,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - Validation, secret-scan and link-check scripts; GitHub Actions for validation, template tests and a weekly link check.
 - Launch drafts in `docs/launch/` (not published).
 
+[1.0.2]: https://github.com/aspire488/agent-engineering-toolkit/releases/tag/v1.0.2
 [1.0.1]: https://github.com/aspire488/agent-engineering-toolkit/releases/tag/v1.0.1
 [1.0.0]: https://github.com/aspire488/agent-engineering-toolkit/releases/tag/v1.0.0

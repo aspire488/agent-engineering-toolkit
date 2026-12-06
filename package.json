@@ -1,6 +1,6 @@
 {
   "name": "agent-engineering-toolkit",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "An open, modular, cross-platform engineering toolkit that makes AI coding agents better at researching, designing, building, debugging, testing, securing, deploying, documenting and marketing software.",
   "type": "module",
   "bin": { "aet": "bin/aet.mjs", "agent-engineering-toolkit": "bin/aet.mjs" },
